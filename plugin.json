@@ -1,0 +1,21 @@
+{
+  "name": "find-my-skill",
+  "displayName": "Find My Skill",
+  "version": "1.0.0",
+  "description": "Discover, security-audit, preview, and one-click install AI Agent Skills (SKILL.md) from GitHub directly inside Antigravity, Claude Code, Cursor, and Codex.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Find My Skill and show me today's trending AI agent skills on GitHub",
+    "Search GitHub for React and Next.js performance agent skills and compare their stars",
+    "Find Playwright or testing skills on GitHub, run a security check, and install the best one"
+  ],
+  "author": {
+    "name": "Oğuzhan Yıldırım",
+    "url": "https://github.com/oguzhan-yildirim"
+  },
+  "homepage": "https://github.com/oguzhan-yildirim/find-my-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oguzhan-yildirim/find-my-skill.git"
+  }
+}

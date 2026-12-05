@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Find My Skill logo">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="24" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0B132B"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="56" y1="56" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="128" y1="74" x2="128" y2="178" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% safe margin baked in (26px on 256px canvas) -->
+  <rect x="26" y="26" width="204" height="204" rx="48" fill="url(#bg)" stroke="url(#ring)" stroke-width="5"/>
+  <!-- Radar rings -->
+  <circle cx="122" cy="122" r="58" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="6 7"/>
+  <circle cx="122" cy="122" r="38" fill="none" stroke="url(#ring)" stroke-width="6"/>
+  <!-- Magnifying handle -->
+  <path d="M150 150 L184 184" stroke="url(#ring)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M150 150 L184 184" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+  <!-- Center 4-point skill spark -->
+  <path d="M122 92 C124 109 135 120 152 122 C135 124 124 135 122 152 C120 135 109 124 92 122 C109 120 120 109 122 92 Z" fill="url(#spark)"/>
+  <!-- Orbiting discovery dot -->
+  <circle cx="174" cy="82" r="9" fill="#34D399"/>
+  <circle cx="174" cy="82" r="15" fill="#34D399" fill-opacity="0.22"/>
+</svg>
