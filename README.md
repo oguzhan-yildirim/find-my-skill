@@ -164,6 +164,16 @@ npm test            # Runs parser, security scanner, path-safety & MCP E2E tests
 npm run install:antigravity
 ```
 
+## Agent Toolkit Suite
+
+Find My Skill is part of a 5-tool open-source suite for **Antigravity**, **Claude Code**, **Cursor**, and **Codex**:
+
+- **[find-my-skill](https://github.com/oguzhan-yildirim/find-my-skill)** — Search, security-audit, preview, and 1-click install GitHub `SKILL.md` skills.
+- **[mcp-xray](https://github.com/oguzhan-yildirim/mcp-xray)** — Measure MCP server token tax, startup latency, collisions, and tool-poisoning attacks.
+- **[agent-blackbox](https://github.com/oguzhan-yildirim/agent-blackbox)** — Local-first AI session flight recorder, automatic secret redactor, and shareable HTML replay.
+- **[skill-doctor](https://github.com/oguzhan-yildirim/skill-doctor)** — Catch contradicting rules (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`), skill trigger collisions, and context bloat.
+- **[mcp-switchboard](https://github.com/oguzhan-yildirim/mcp-switchboard)** — One-click MCP server profiles, dry-run diff previews, safe rollback backups, and cross-agent sync.
+
 ## License
 
 MIT © 2026 [Oğuzhan Yıldırım](https://github.com/oguzhan-yildirim)
