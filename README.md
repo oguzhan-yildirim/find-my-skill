@@ -35,7 +35,8 @@ Finding a good skill manually usually means digging through GitHub search, guess
   - Prompt-injection & stealth directives
   - Hidden zero-width / bidirectional Unicode characters
   - Credential harvesting patterns & privilege escalation (`sudo`, profile edits)
-- **Safe One-Click Multi-Agent Installer** — Downloads `SKILL.md` plus companion scripts/templates with strict path-traversal protection directly into:
+- **Read-First Safety Gate (`v1.1`, ON by default)** — Never blindly install unread skills. Cards open `SKILL.md` and companion files for review first, companion scripts (`.sh`, `.py`, `.js`, etc.) can be read inline inside the modal, and an explicit confirmation checkbox + **Dry-Run** preview let you verify exact destination paths and files before anything touches disk (power users can optionally toggle instant 1-click install in Settings).
+- **Safe Multi-Agent Installer (`--dry-run` supported)** — Downloads `SKILL.md` plus companion scripts/templates with strict path-traversal protection directly into:
   - **Antigravity**: `~/.gemini/config/skills/<slug>`
   - **Claude Code**: `~/.claude/skills/<slug>`
   - **Cursor**: `~/.cursor/skills/<slug>`
@@ -102,6 +103,9 @@ node dist/server.js list anthropics/skills
 
 # Preview + run static security audit
 node dist/server.js inspect anthropics/skills skills/pdf/SKILL.md
+
+# Preview planned files & security audit without writing anything to disk
+node dist/server.js install anthropics/skills skills/pdf/SKILL.md --target=antigravity --dry-run
 
 # Install directly into Antigravity (or --target=claude|cursor|codex|project)
 node dist/server.js install anthropics/skills skills/pdf/SKILL.md --target=antigravity

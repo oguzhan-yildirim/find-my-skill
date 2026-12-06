@@ -84,7 +84,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
   const server = new McpServer(
     {
       name: "find-my-skill",
-      version: "1.0.0",
+      version: "1.1.0",
     },
     {
       capabilities: {
@@ -388,6 +388,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
         target: AgentTargetEnum.optional().describe("Target agent folder (default: antigravity)"),
         customSlug: z.string().optional().describe("Optional custom folder name for the installed skill"),
         includeCompanions: z.boolean().optional().describe("Download companion files inside the skill directory (default: true)"),
+        dryRun: z.boolean().optional().describe("Preview destination path & planned files without writing anything to disk (default: false)"),
       },
     },
     async (args) => {
@@ -399,6 +400,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
         target,
         customSlug: args.customSlug,
         includeCompanions: args.includeCompanions,
+        dryRun: args.dryRun,
       });
       return {
         content: [{ type: "text", text: result.message }],
@@ -547,6 +549,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
         target: AgentTargetEnum,
         customSlug: z.string().optional(),
         includeCompanions: z.boolean().optional(),
+        dryRun: z.boolean().optional(),
       },
       _meta: APP_ONLY_META,
     },
@@ -558,6 +561,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
         target: args.target,
         customSlug: args.customSlug,
         includeCompanions: args.includeCompanions,
+        dryRun: args.dryRun,
       });
       const installed = installer.listInstalledSkills();
       return {
@@ -566,6 +570,33 @@ export function createFindMySkillServer(options: CreateServerOptions): {
           result,
           installed,
         } as unknown as Record<string, unknown>,
+      };
+    }
+  );
+
+  server.registerTool(
+    "app_read_companion_file",
+    {
+      title: "UI Read Companion File",
+      description: "App-only inline preview of a companion script or template before installing",
+      inputSchema: {
+        repo: z.string(),
+        skillDir: z.string(),
+        relativePath: z.string(),
+        branch: z.string().optional(),
+      },
+      _meta: APP_ONLY_META,
+    },
+    async (args) => {
+      const file = await github.readCompanionFile({
+        fullName: args.repo,
+        skillDir: args.skillDir,
+        relativePath: args.relativePath,
+        branch: args.branch,
+      });
+      return {
+        content: [{ type: "text", text: `Loaded ${file.path}` }],
+        structuredContent: { file } as unknown as Record<string, unknown>,
       };
     }
   );
@@ -621,6 +652,7 @@ export function createFindMySkillServer(options: CreateServerOptions): {
       inputSchema: {
         githubToken: z.string().nullable().optional(),
         defaultTarget: AgentTargetEnum.optional(),
+        requireReviewBeforeInstall: z.boolean().optional(),
         clearCache: z.boolean().optional(),
       },
       _meta: APP_ONLY_META,

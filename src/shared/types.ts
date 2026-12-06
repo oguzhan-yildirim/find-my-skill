@@ -132,8 +132,16 @@ export interface AppSettingsView {
   hasGithubToken: boolean;
   tokenHint: string | null;
   defaultTarget: AgentTarget;
+  requireReviewBeforeInstall: boolean;
   cacheEntries: number;
   dataDir: string;
+}
+
+export interface CompanionFilePreview {
+  path: string;
+  content: string;
+  sizeBytes: number;
+  truncated: boolean;
 }
 
 export interface SearchResultPayload {
@@ -154,10 +162,12 @@ export interface SearchResultPayload {
 
 export interface InstallSkillResult {
   success: boolean;
+  dryRun?: boolean;
   slug: string;
   target: AgentTarget;
   installPath: string;
   filesWritten: string[];
+  plannedFiles?: string[];
   message: string;
   securityLevel?: SecurityLevel;
 }

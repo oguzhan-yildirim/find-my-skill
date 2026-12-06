@@ -52,7 +52,7 @@ function parseCliFlags(argv: string[]): {
 
 function printHelp(): void {
   console.log(`
-find-my-skill v1.0.0 — Discover, audit & install AI Agent Skills from GitHub
+find-my-skill v1.1.0 — Discover, audit & install AI Agent Skills from GitHub
 
 Usage:
   find-my-skill                             Start MCP stdio server (for Antigravity, Claude Code, Cursor, Codex)
@@ -60,13 +60,14 @@ Usage:
   find-my-skill trending                    Show trending agent skill repositories
   find-my-skill list <owner/repo>           List individual SKILL.md files inside a repo
   find-my-skill inspect <owner/repo> [path] Preview SKILL.md & run static security audit
-  find-my-skill install <owner/repo> [path] [--target=antigravity|claude|cursor|codex|project]
+  find-my-skill install <owner/repo> [path] [--target=antigravity|claude|cursor|codex|project] [--dry-run]
   find-my-skill installed                   List locally installed skills
 
 Options:
   --data-dir=<path>    Persistent cache/config directory (default: ~/.find-my-skill)
   --app-html=<path>    Custom path to built MCP App HTML
   --target=<agent>     Install target: antigravity (default), claude, cursor, codex, project
+  --dry-run            Preview target path and planned files without writing to disk
   -h, --help           Show help
   -v, --version        Show version
 `.trim());
@@ -147,13 +148,16 @@ async function runCli(
         process.exit(1);
       }
       const target = (typeof flags.target === "string" ? flags.target : "antigravity") as AgentTarget;
+      const dryRun = Boolean(flags["dry-run"]);
       const result = await installer.installSkill({
         fullName: repo,
         skillPath: positionals[1],
         target,
+        dryRun,
       });
       console.log(`\n✓ ${result.message}`);
-      console.log(`  Files: ${result.filesWritten.join(", ")}\n`);
+      const list = result.dryRun ? result.plannedFiles ?? [] : result.filesWritten;
+      console.log(`  ${result.dryRun ? "Planned files" : "Files"}: ${list.join(", ")}\n`);
       return;
     }
 
@@ -184,7 +188,7 @@ async function main(): Promise<void> {
     return;
   }
   if (flags.version) {
-    console.log("1.0.0");
+    console.log("1.1.0");
     return;
   }
 

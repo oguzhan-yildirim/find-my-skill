@@ -1,6 +1,6 @@
 {
   "name": "find-my-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Search, security-audit, preview, and one-click install AI Agent Skills (SKILL.md) from GitHub — Antigravity Plugin, interactive MCP App, and universal MCP Server for Claude Code, Cursor & Codex.",
   "type": "module",
   "license": "MIT",

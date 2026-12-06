@@ -9,6 +9,7 @@ interface SettingsModalProps {
   onSave: (opts: {
     githubToken?: string | null;
     defaultTarget?: AgentTarget;
+    requireReviewBeforeInstall?: boolean;
     clearCache?: boolean;
   }) => Promise<void>;
 }
@@ -21,12 +22,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 }) => {
   const [tokenInput, setTokenInput] = useState("");
   const [defaultTarget, setDefaultTarget] = useState<AgentTarget>(settings.defaultTarget);
+  const [requireReview, setRequireReview] = useState<boolean>(settings.requireReviewBeforeInstall);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     await onSave({
       githubToken: tokenInput.trim() ? tokenInput.trim() : undefined,
       defaultTarget,
+      requireReviewBeforeInstall: requireReview,
     });
     setTokenInput("");
   };
@@ -97,6 +100,37 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <option value="cursor">Cursor (~/.cursor/skills)</option>
               <option value="codex">Codex (~/.codex/skills)</option>
             </select>
+          </div>
+
+          <div className="fms-field">
+            <label
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: 8,
+                cursor: "pointer",
+                padding: "9px 11px",
+                borderRadius: 9,
+                border: "1px solid var(--fms-border)",
+                background: "var(--fms-bg-elevated)",
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={requireReview}
+                onChange={(e) => setRequireReview(e.target.checked)}
+                style={{ marginTop: 2 }}
+              />
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 12 }}>
+                  Read-first safety gate (Recommended)
+                </div>
+                <div className="fms-help-text" style={{ fontWeight: 400, marginTop: 2 }}>
+                  Requires opening and confirming <code>SKILL.md</code> &amp; companion scripts before
+                  anything is written to disk. Uncheck to enable instant 1-click install on cards.
+                </div>
+              </div>
+            </label>
           </div>
 
           <div

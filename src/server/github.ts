@@ -1,5 +1,6 @@
 import type {
   AgentTarget,
+  CompanionFilePreview,
   InspectedSkill,
   RateLimitInfo,
   RepoSkillEntry,
@@ -684,6 +685,31 @@ export class GitHubSkillClient {
       security,
       installedTargets: [],
       bookmarked: this.storage.getBookmarks().includes(id) || this.storage.getBookmarks().includes(params.fullName),
+    };
+  }
+
+  async readCompanionFile(params: {
+    fullName: string;
+    skillDir: string;
+    relativePath: string;
+    branch?: string;
+  }): Promise<CompanionFilePreview> {
+    const cleanedRel = params.relativePath.replace(/\\/g, "/").replace(/^\/+/, "");
+    if (!cleanedRel || cleanedRel.includes("..") || cleanedRel.includes("\0")) {
+      throw new Error(`Invalid companion file path: ${params.relativePath}`);
+    }
+    const defaultBranch = params.branch || (await this.getRepoMeta(params.fullName)).defaultBranch;
+    const repoRel = params.skillDir ? `${params.skillDir}/${cleanedRel}` : cleanedRel;
+    const encoded = repoRel.split("/").map(encodeURIComponent).join("/");
+    const rawUrl = `https://raw.githubusercontent.com/${params.fullName}/${encodeURIComponent(defaultBranch)}/${encoded}`;
+    const fullText = await this.fetchRawText(rawUrl, 8000);
+    const maxChars = 32000;
+    const truncated = fullText.length > maxChars;
+    return {
+      path: cleanedRel,
+      content: truncated ? `${fullText.slice(0, maxChars)}\n\n… (truncated at 32,000 chars)` : fullText,
+      sizeBytes: Buffer.byteLength(fullText, "utf8"),
+      truncated,
     };
   }
 }

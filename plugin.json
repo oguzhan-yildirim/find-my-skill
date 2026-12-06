@@ -1,7 +1,7 @@
 {
   "name": "find-my-skill",
   "displayName": "Find My Skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Discover, security-audit, preview, and one-click install AI Agent Skills (SKILL.md) from GitHub directly inside Antigravity, Claude Code, Cursor, and Codex.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

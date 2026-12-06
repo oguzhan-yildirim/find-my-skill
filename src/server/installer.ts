@@ -63,6 +63,7 @@ export class SkillInstaller {
     customSlug?: string;
     projectDir?: string;
     includeCompanions?: boolean;
+    dryRun?: boolean;
   }): Promise<InstallSkillResult> {
     const inspected = await this.github.inspectSkill({
       fullName: params.fullName,
@@ -73,6 +74,35 @@ export class SkillInstaller {
     const slug = slugifySkillName(params.customSlug || inspected.slug);
     const rootDir = getSkillsRootForTarget(params.target, params.projectDir);
     const destDir = assertSafeSubpath(rootDir, slug);
+    const shouldIncludeCompanions = params.includeCompanions !== false;
+
+    const safeCompanions: string[] = [];
+    if (shouldIncludeCompanions && inspected.skillDir && inspected.companionFiles.length > 0) {
+      for (const rel of inspected.companionFiles.slice(0, MAX_COMPANION_FILES)) {
+        try {
+          assertSafeSubpath(destDir, rel);
+          safeCompanions.push(rel);
+        } catch {
+          // Skip invalid/traversal companion paths
+        }
+      }
+    }
+
+    const plannedFiles = ["SKILL.md", ...safeCompanions, PROVENANCE_FILE];
+
+    if (params.dryRun) {
+      return {
+        success: true,
+        dryRun: true,
+        slug,
+        target: params.target,
+        installPath: destDir,
+        filesWritten: [],
+        plannedFiles,
+        securityLevel: inspected.security.level,
+        message: `[Dry Run] Would write ${plannedFiles.length} file(s) to ${destDir} (Security: ${inspected.security.level.toUpperCase()} ${inspected.security.score}/100). No files were modified.`,
+      };
+    }
 
     fs.mkdirSync(destDir, { recursive: true });
 
@@ -84,10 +114,8 @@ export class SkillInstaller {
     filesWritten.push("SKILL.md");
 
     // 2. Download safe companion files inside skillDir (scripts, templates, references)
-    const shouldIncludeCompanions = params.includeCompanions !== false;
-    if (shouldIncludeCompanions && inspected.skillDir && inspected.companionFiles.length > 0) {
-      const toFetch = inspected.companionFiles.slice(0, MAX_COMPANION_FILES);
-      for (const rel of toFetch) {
+    if (safeCompanions.length > 0 && inspected.skillDir) {
+      for (const rel of safeCompanions) {
         try {
           const targetFile = assertSafeSubpath(destDir, rel);
           const repoRel = `${inspected.skillDir}/${rel}`;
@@ -97,7 +125,7 @@ export class SkillInstaller {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 10000);
           try {
-            const headers: Record<string, string> = { "User-Agent": "find-my-skill-mcp/1.0.0" };
+            const headers: Record<string, string> = { "User-Agent": "find-my-skill-mcp/1.1.0" };
             const token = this.storage.getGithubToken();
             if (token) headers.Authorization = `Bearer ${token}`;
 

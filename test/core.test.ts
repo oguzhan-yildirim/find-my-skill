@@ -2,7 +2,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { assertSafeSubpath, getSkillsRootForTarget } from "../src/server/installer.js";
+import { assertSafeSubpath, getSkillsRootForTarget, SkillInstaller } from "../src/server/installer.js";
+import type { GitHubSkillClient } from "../src/server/github.js";
 import { deriveSkillSlug, parseFrontmatter, parseSkillMarkdown } from "../src/server/parser.js";
 import { analyzeSkillSecurity } from "../src/server/security.js";
 import { PluginStorage } from "../src/server/storage.js";
@@ -127,6 +128,68 @@ describe("PluginStorage persistence & token masking", () => {
 
       const cleared = storage.updateSettings({ githubToken: null, clearCache: true });
       expect(cleared.cacheEntries).toBe(0);
+      expect(cleared.requireReviewBeforeInstall).toBe(true);
+
+      const toggled = storage.updateSettings({ requireReviewBeforeInstall: false });
+      expect(toggled.requireReviewBeforeInstall).toBe(false);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("supports dryRun install without writing any files to disk", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "fms-dryrun-"));
+    const projectDir = path.join(tmpDir, "workspace");
+    try {
+      const storage = new PluginStorage(path.join(tmpDir, "data"));
+      const fakeGithub = {
+        inspectSkill: async () => ({
+          id: "owner/repo::skills/demo/SKILL.md",
+          fullName: "owner/repo",
+          defaultBranch: "main",
+          skillPath: "skills/demo/SKILL.md",
+          skillDir: "skills/demo",
+          slug: "demo",
+          name: "Demo Skill",
+          description: "Safe skill",
+          rawMarkdown: "---\nname: demo\n---\n# Demo",
+          bodyMarkdown: "# Demo",
+          frontmatter: { name: "demo" },
+          headings: ["Demo"],
+          wordCount: 10,
+          lineCount: 4,
+          qualityScore: 80,
+          qualityNotes: [],
+          companionFiles: ["scripts/helper.sh", "../../escape.sh"],
+          htmlUrl: "https://github.com/owner/repo",
+          rawUrl: "https://raw.githubusercontent.com/owner/repo/main/skills/demo/SKILL.md",
+          security: {
+            level: "safe" as const,
+            score: 100,
+            summary: "Clean",
+            findings: [],
+            scannedLines: 4,
+            externalUrls: [],
+            hasShellBlocks: false,
+          },
+          installedTargets: [],
+          bookmarked: false,
+        }),
+      } as unknown as GitHubSkillClient;
+
+      const installer = new SkillInstaller(fakeGithub, storage);
+      const res = await installer.installSkill({
+        fullName: "owner/repo",
+        skillPath: "skills/demo/SKILL.md",
+        target: "project",
+        projectDir,
+        dryRun: true,
+      });
+
+      expect(res.dryRun).toBe(true);
+      expect(res.filesWritten).toEqual([]);
+      expect(res.plannedFiles).toEqual(["SKILL.md", "scripts/helper.sh", ".find-my-skill.json"]);
+      expect(fs.existsSync(projectDir)).toBe(false);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

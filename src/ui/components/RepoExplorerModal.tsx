@@ -18,6 +18,7 @@ interface RepoExplorerModalProps {
   totalSkills: number;
   loading: boolean;
   error: string | null;
+  requireReviewBeforeInstall: boolean;
   onClose: () => void;
   onFilter: (filterText: string) => void;
   onInspectSkill: (repoFullName: string, skillPath: string, branch: string) => void;
@@ -31,6 +32,7 @@ export const RepoExplorerModal: React.FC<RepoExplorerModalProps> = ({
   totalSkills,
   loading,
   error,
+  requireReviewBeforeInstall,
   onClose,
   onFilter,
   onInspectSkill,
@@ -158,26 +160,41 @@ export const RepoExplorerModal: React.FC<RepoExplorerModalProps> = ({
                   </div>
 
                   <div style={{ display: "flex", flexDirection: "column", gap: 5, flexShrink: 0 }}>
-                    <button
-                      type="button"
-                      className="fms-btn-secondary fms-btn-sm"
-                      onClick={() =>
-                        onInspectSkill(entry.fullName, entry.skillPath, entry.defaultBranch)
-                      }
-                    >
-                      <ShieldCheck size={12} />
-                      Audit & Preview
-                    </button>
-                    <button
-                      type="button"
-                      className="fms-btn-primary fms-btn-sm"
-                      onClick={() =>
-                        onQuickInstall(entry.fullName, entry.skillPath, entry.defaultBranch)
-                      }
-                    >
-                      <Download size={12} />
-                      Install
-                    </button>
+                    {requireReviewBeforeInstall ? (
+                      <button
+                        type="button"
+                        className="fms-btn-primary fms-btn-sm"
+                        onClick={() =>
+                          onInspectSkill(entry.fullName, entry.skillPath, entry.defaultBranch)
+                        }
+                      >
+                        <ShieldCheck size={12} />
+                        Review &amp; Install
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          className="fms-btn-secondary fms-btn-sm"
+                          onClick={() =>
+                            onInspectSkill(entry.fullName, entry.skillPath, entry.defaultBranch)
+                          }
+                        >
+                          <ShieldCheck size={12} />
+                          Audit &amp; Preview
+                        </button>
+                        <button
+                          type="button"
+                          className="fms-btn-primary fms-btn-sm"
+                          onClick={() =>
+                            onQuickInstall(entry.fullName, entry.skillPath, entry.defaultBranch)
+                          }
+                        >
+                          <Download size={12} />
+                          Install
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               ))}

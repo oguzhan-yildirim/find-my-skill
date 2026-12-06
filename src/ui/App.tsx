@@ -22,6 +22,7 @@ import {
 import type {
   AgentTarget,
   AppSettingsView,
+  CompanionFilePreview,
   InspectedSkill,
   InstallSkillResult,
   InstalledSkillInfo,
@@ -76,6 +77,7 @@ const DEFAULT_SETTINGS: AppSettingsView = {
   hasGithubToken: false,
   tokenHint: null,
   defaultTarget: "antigravity",
+  requireReviewBeforeInstall: true,
   cacheEntries: 0,
   dataDir: "~/.find-my-skill",
 };
@@ -161,7 +163,7 @@ export const AppView: React.FC = () => {
   }, []);
 
   const { app, isConnected, error: connectError } = useApp({
-    appInfo: { name: "Find My Skill", version: "1.0.0" },
+    appInfo: { name: "Find My Skill", version: "1.1.0" },
     capabilities: {},
     onAppCreated: (createdApp) => {
       createdApp.ontoolinput = (params) => {
@@ -322,8 +324,9 @@ export const AppView: React.FC = () => {
     fullName: string,
     skillPath: string | undefined,
     branch: string | undefined,
-    target: AgentTarget
-  ) => {
+    target: AgentTarget,
+    dryRun = false
+  ): Promise<InstallSkillResult | null> => {
     setInstalling(true);
     try {
       const res = await callTool<{
@@ -335,27 +338,50 @@ export const AppView: React.FC = () => {
         branch,
         target,
         includeCompanions: true,
+        dryRun,
       });
-      setInstalled(res.installed || []);
-      if (inspectedSkill && inspectedSkill.fullName === fullName) {
-        const nextTargets = Array.from(new Set([...inspectedSkill.installedTargets, target]));
-        setInspectedSkill({ ...inspectedSkill, installedTargets: nextTargets });
+      if (!dryRun) {
+        setInstalled(res.installed || []);
+        if (inspectedSkill && inspectedSkill.fullName === fullName) {
+          const nextTargets = Array.from(new Set([...inspectedSkill.installedTargets, target]));
+          setInspectedSkill({ ...inspectedSkill, installedTargets: nextTargets });
+        }
+        setItems((prev) =>
+          prev.map((it) =>
+            it.fullName.toLowerCase() === fullName.toLowerCase()
+              ? {
+                  ...it,
+                  installedTargets: Array.from(new Set([...(it.installedTargets || []), target])),
+                }
+              : it
+          )
+        );
       }
-      setItems((prev) =>
-        prev.map((it) =>
-          it.fullName.toLowerCase() === fullName.toLowerCase()
-            ? {
-                ...it,
-                installedTargets: Array.from(new Set([...(it.installedTargets || []), target])),
-              }
-            : it
-        )
-      );
       showToast(res.result.message);
+      return res.result;
     } catch (err) {
       showToast(err instanceof Error ? err.message : String(err), true);
+      return null;
     } finally {
       setInstalling(false);
+    }
+  };
+
+  const handleReadCompanionFile = async (
+    skill: InspectedSkill,
+    relativePath: string
+  ): Promise<CompanionFilePreview | null> => {
+    try {
+      const res = await callTool<{ file: CompanionFilePreview }>("app_read_companion_file", {
+        repo: skill.fullName,
+        skillDir: skill.skillDir,
+        relativePath,
+        branch: skill.defaultBranch,
+      });
+      return res.file;
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : String(err), true);
+      return null;
     }
   };
 
@@ -394,6 +420,7 @@ export const AppView: React.FC = () => {
   const handleSaveSettings = async (opts: {
     githubToken?: string | null;
     defaultTarget?: AgentTarget;
+    requireReviewBeforeInstall?: boolean;
     clearCache?: boolean;
   }) => {
     setSavingSettings(true);
@@ -878,6 +905,21 @@ export const AppView: React.FC = () => {
                             Inspect
                           </button>
                         </>
+                      ) : settings.requireReviewBeforeInstall ? (
+                        <button
+                          type="button"
+                          className="fms-btn-primary fms-btn-sm"
+                          onClick={() =>
+                            void handleInspectSkill(
+                              card.fullName,
+                              card.skillPath,
+                              card.defaultBranch
+                            )
+                          }
+                        >
+                          <ShieldCheck size={12} />
+                          Review &amp; Install
+                        </button>
                       ) : (
                         <>
                           <button
@@ -892,7 +934,7 @@ export const AppView: React.FC = () => {
                             }
                           >
                             <ShieldCheck size={12} />
-                            Audit & Preview
+                            Audit &amp; Preview
                           </button>
                           <button
                             type="button"
@@ -928,6 +970,7 @@ export const AppView: React.FC = () => {
           totalSkills={repoTotalSkills}
           loading={repoLoading}
           error={repoError}
+          requireReviewBeforeInstall={settings.requireReviewBeforeInstall}
           onClose={() => setActiveRepo(null)}
           onFilter={(filterText) => void handleOpenRepoExplorer(activeRepo, filterText)}
           onInspectSkill={(repoFull, skillPath, branch) =>
@@ -946,12 +989,14 @@ export const AppView: React.FC = () => {
           loading={inspectLoading}
           error={inspectError}
           defaultTarget={settings.defaultTarget}
+          requireReviewBeforeInstall={settings.requireReviewBeforeInstall}
           installing={installing}
           canSendMessage={canSendMessage}
           onClose={() => setDetailOpen(false)}
-          onInstall={(skill, target) =>
-            handleInstallSkill(skill.fullName, skill.skillPath, skill.defaultBranch, target)
+          onInstall={(skill, target, dryRun) =>
+            handleInstallSkill(skill.fullName, skill.skillPath, skill.defaultBranch, target, dryRun)
           }
+          onReadCompanion={handleReadCompanionFile}
           onOpenExternal={handleOpenExternal}
           onSendToChat={handleSendToChat}
         />

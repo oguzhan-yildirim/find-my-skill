@@ -6,6 +6,7 @@ import type { AgentTarget, AppSettingsView } from "../shared/types.js";
 interface StoredConfig {
   githubToken?: string;
   defaultTarget: AgentTarget;
+  requireReviewBeforeInstall: boolean;
   bookmarks: string[];
 }
 
@@ -51,6 +52,10 @@ export class PluginStorage {
         return {
           githubToken: typeof parsed.githubToken === "string" ? parsed.githubToken : undefined,
           defaultTarget: parsed.defaultTarget || "antigravity",
+          requireReviewBeforeInstall:
+            typeof parsed.requireReviewBeforeInstall === "boolean"
+              ? parsed.requireReviewBeforeInstall
+              : true,
           bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
         };
       }
@@ -59,6 +64,7 @@ export class PluginStorage {
     }
     return {
       defaultTarget: "antigravity",
+      requireReviewBeforeInstall: true,
       bookmarks: [],
     };
   }
@@ -99,6 +105,7 @@ export class PluginStorage {
   updateSettings(opts: {
     githubToken?: string | null;
     defaultTarget?: AgentTarget;
+    requireReviewBeforeInstall?: boolean;
     clearCache?: boolean;
   }): AppSettingsView {
     const cfg = this.loadConfig();
@@ -110,6 +117,9 @@ export class PluginStorage {
     if (opts.defaultTarget) {
       cfg.defaultTarget = opts.defaultTarget;
     }
+    if (typeof opts.requireReviewBeforeInstall === "boolean") {
+      cfg.requireReviewBeforeInstall = opts.requireReviewBeforeInstall;
+    }
     this.saveConfig(cfg);
     if (opts.clearCache) {
       this.clearCache();
@@ -118,6 +128,7 @@ export class PluginStorage {
   }
 
   getSettingsView(): AppSettingsView {
+    const cfg = this.loadConfig();
     const token = this.getGithubToken();
     let tokenHint: string | null = null;
     if (token) {
@@ -131,7 +142,8 @@ export class PluginStorage {
     return {
       hasGithubToken: Boolean(token),
       tokenHint,
-      defaultTarget: this.getDefaultTarget(),
+      defaultTarget: cfg.defaultTarget,
+      requireReviewBeforeInstall: cfg.requireReviewBeforeInstall,
       cacheEntries: Object.keys(this.cache).length,
       dataDir: this.dataDir,
     };
