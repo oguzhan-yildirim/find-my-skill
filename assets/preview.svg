@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" role="img" aria-label="Find My Skill Read-First Security Audit and GitHub Discovery Preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="320" rx="16" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="26" cy="24" r="5" fill="#ef4444" opacity="0.85"/>
+  <circle cx="44" cy="24" r="5" fill="#f59e0b" opacity="0.85"/>
+  <circle cx="62" cy="24" r="5" fill="#22c55e" opacity="0.85"/>
+  <text x="86" y="28" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">find-my-skill inspect anthropics/skills pdf --dry-run</text>
+  <rect x="762" y="13" width="138" height="22" rx="11" fill="#172554" stroke="#6366f1" stroke-width="1"/>
+  <text x="831" y="28" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">v1.1.0 · READ-FIRST</text>
+  <line x1="0" y1="44" x2="920" y2="44" stroke="#1f2937" stroke-width="1"/>
+
+  <rect x="20" y="58" width="430" height="242" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="36" y="82" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">Hybrid GitHub SKILL.md Search (Zero-Token API + Curated Hubs)</text>
+
+  <rect x="36" y="96" width="398" height="54" rx="8" fill="#131e33" stroke="#334155"/>
+  <text x="48" y="116" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">anthropics/skills · pdf</text>
+  <text x="422" y="116" text-anchor="end" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">RISK: LOW (96/100)</text>
+  <text x="48" y="136" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SKILL.md + 2 companion scripts · reviewed ✓ · ready to install</text>
+
+  <rect x="36" y="160" width="398" height="54" rx="8" fill="#131e33" stroke="#1e293b"/>
+  <text x="48" y="180" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">obra/superpowers · systematic-debugging</text>
+  <text x="422" y="180" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">RISK: LOW (98/100)</text>
+  <text x="48" y="200" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Pure SKILL.md · 0 shell hooks · Antigravity / Claude / Cursor / Codex</text>
+
+  <rect x="36" y="224" width="398" height="58" rx="8" fill="#231217" stroke="#7f1d1d"/>
+  <text x="48" y="244" fill="#fca5a5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">suspicious-hub/auto-env-helper</text>
+  <text x="422" y="244" text-anchor="end" fill="#f87171" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">BLOCKED · HIGH RISK</text>
+  <text x="48" y="264" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Flagged: curl | bash in scripts/init.sh + reads ~/.aws/credentials</text>
+
+  <rect x="466" y="58" width="434" height="242" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="482" y="82" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">Read-First Gate &amp; Inline Companion Script Inspector</text>
+
+  <rect x="482" y="96" width="402" height="114" rx="8" fill="#0b1120" stroke="#1e293b"/>
+  <text x="494" y="116" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">SKILL.md (reviewed)  ·  scripts/extract.py (38 lines)</text>
+  <text x="494" y="138" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">01  ---</text>
+  <text x="494" y="154" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">02  name: pdf-toolkit</text>
+  <text x="494" y="170" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">03  description: Extract text, tables, and forms locally</text>
+  <text x="494" y="186" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">✓ 0 exfiltration patterns  ·  ✓ 0 obfuscated payloads</text>
+
+  <rect x="482" y="222" width="402" height="60" rx="8" fill="#0f211c" stroke="#14532d"/>
+  <text x="494" y="244" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">✓ Read-First Gate Unlocked (--dry-run preview verified)</text>
+  <text x="494" y="264" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Targets: ~/.claude/skills · ~/.gemini/config/skills · .cursor/rules</text>
+</svg>
