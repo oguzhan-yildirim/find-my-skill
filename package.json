@@ -1,16 +1,16 @@
 {
   "name": "find-my-skill",
   "version": "1.1.0",
-  "description": "Search, security-audit, preview, and one-click install AI Agent Skills (SKILL.md) from GitHub \u2014 Antigravity Plugin, interactive MCP App, and universal MCP Server for Claude Code, Cursor & Codex.",
+  "description": "Search, security-audit, preview, and one-click install AI Agent Skills (SKILL.md) from GitHub — Antigravity Plugin, interactive MCP App, and universal MCP Server for Claude Code, Cursor & Codex.",
   "type": "module",
   "license": "MIT",
   "author": {
-    "name": "O\u011fuzhan Y\u0131ld\u0131r\u0131m",
+    "name": "Oğuzhan Yıldırım",
     "url": "https://github.com/oguzhan-yildirim"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/oguzhan-yildirim/find-my-skill.git"
+    "url": "git+https://github.com/oguzhan-yildirim/find-my-skill.git"
   },
   "homepage": "https://github.com/oguzhan-yildirim/find-my-skill#readme",
   "bugs": {
@@ -33,7 +33,7 @@
     "ai-agents"
   ],
   "bin": {
-    "find-my-skill": "./dist/server.js"
+    "find-my-skill": "dist/server.js"
   },
   "files": [
     "dist",
