@@ -12,7 +12,9 @@
 <p align="center">
   <a href="https://github.com/oguzhan-yildirim/find-my-skill/actions/workflows/ci.yml"><img src="https://github.com/oguzhan-yildirim/find-my-skill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/oguzhan-yildirim/find-my-skill/releases"><img src="https://img.shields.io/github/v/release/oguzhan-yildirim/find-my-skill?style=flat-square&color=4f6ef7" alt="Latest Release" /></a>
+  <a href="https://www.npmjs.com/package/find-my-skill"><img src="https://img.shields.io/npm/v/find-my-skill?style=flat-square&color=cb3837&label=npm" alt="npm" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4f6ef7?style=flat-square" alt="MIT License" /></a>
+  <a href="https://glama.ai/mcp/servers/oguzhan-yildirim/find-my-skill"><img src="https://glama.ai/mcp/servers/oguzhan-yildirim/find-my-skill/badges/score.svg" alt="Find My Skill on Glama" /></a>
   <img src="https://img.shields.io/badge/MCP_App-SEP--1865-818cf8?style=flat-square" alt="MCP App" />
   <img src="https://img.shields.io/badge/Node-%3E%3D20-34d399?style=flat-square" alt="Node 20+" />
 </p>
