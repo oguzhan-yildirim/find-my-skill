@@ -8,13 +8,14 @@ import type {
   SkillRepoCard,
   SortOption,
 } from "../shared/types.js";
+import { VERSION } from "../shared/version.js";
 import { CURATED_REPOS, inferCategories, inferCompatibleAgents } from "./curated.js";
 import { deriveSkillSlug, parseSkillMarkdown } from "./parser.js";
 import { analyzeSkillSecurity } from "./security.js";
 import type { PluginStorage } from "./storage.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
-const USER_AGENT = "find-my-skill-mcp/1.0.0 (+https://github.com/oguzhan-yildirim/find-my-skill)";
+const USER_AGENT = `find-my-skill-mcp/${VERSION} (+https://github.com/oguzhan-yildirim/find-my-skill)`;
 const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000; // 10 min
 const TREE_CACHE_TTL_MS = 60 * 60 * 1000; // 60 min
 const RAW_CACHE_TTL_MS = 30 * 60 * 1000; // 30 min

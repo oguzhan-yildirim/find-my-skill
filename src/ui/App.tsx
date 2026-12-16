@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
+import { VERSION } from "../shared/version.js";
 import {
   Search,
   Star,
@@ -163,7 +164,7 @@ export const AppView: React.FC = () => {
   }, []);
 
   const { app, isConnected, error: connectError } = useApp({
-    appInfo: { name: "Find My Skill", version: "1.1.0" },
+    appInfo: { name: "Find My Skill", version: VERSION },
     capabilities: {},
     onAppCreated: (createdApp) => {
       createdApp.ontoolinput = (params) => {

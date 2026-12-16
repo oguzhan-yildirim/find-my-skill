@@ -4,6 +4,12 @@ All notable changes to **Find My Skill** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-16
+
+### Changed & Hardened
+- **Strict default-deny gating for internal `app_*` UI bridge tools:** All 8 `app_*` interactive UI tools (including mutating `app_uninstall_skill` and `app_save_settings`) are now disabled by default unless the MCP client advertises the `io.modelcontextprotocol/ui` extension capability, identifies as a known MCP App host (`antigravity` or `find-my-skill`), or sets `FIND_MY_SKILL_FORCE_APP_TOOLS=1`. Headless and terminal MCP clients now see only the 6 public tools, eliminating unnecessary mutating UI bridge exposure and reducing per-turn schema overhead.
+- **Polished MCP Tool Definitions (TDQS):** Upgraded titles, non-overlapping descriptions, Zod input parameter descriptions (formats, defaults, constraints), and MCP `annotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) across all 6 public tools and 8 `app_*` UI bridge tools.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added

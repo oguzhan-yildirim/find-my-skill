@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import type { AgentTarget } from "../shared/types.js";
+import { VERSION } from "../shared/version.js";
 import { GitHubSkillClient } from "./github.js";
 import { SkillInstaller } from "./installer.js";
 import { createFindMySkillServer } from "./mcp-server.js";
@@ -52,7 +53,7 @@ function parseCliFlags(argv: string[]): {
 
 function printHelp(): void {
   console.log(`
-find-my-skill v1.1.0 — Discover, audit & install AI Agent Skills from GitHub
+find-my-skill v${VERSION} — Discover, audit & install AI Agent Skills from GitHub
 
 Usage:
   find-my-skill                             Start MCP stdio server (for Antigravity, Claude Code, Cursor, Codex)
@@ -188,7 +189,7 @@ async function main(): Promise<void> {
     return;
   }
   if (flags.version) {
-    console.log("1.1.0");
+    console.log(VERSION);
     return;
   }
 

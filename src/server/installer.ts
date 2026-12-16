@@ -6,6 +6,7 @@ import type {
   InstallSkillResult,
   InstalledSkillInfo,
 } from "../shared/types.js";
+import { VERSION } from "../shared/version.js";
 import type { GitHubSkillClient } from "./github.js";
 import { parseSkillMarkdown, slugifySkillName } from "./parser.js";
 import type { PluginStorage } from "./storage.js";
@@ -125,7 +126,7 @@ export class SkillInstaller {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 10000);
           try {
-            const headers: Record<string, string> = { "User-Agent": "find-my-skill-mcp/1.1.0" };
+            const headers: Record<string, string> = { "User-Agent": `find-my-skill-mcp/${VERSION}` };
             const token = this.storage.getGithubToken();
             if (token) headers.Authorization = `Bearer ${token}`;
 
