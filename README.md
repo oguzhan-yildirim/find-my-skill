@@ -15,11 +15,10 @@
   <a href="https://www.npmjs.com/package/find-my-skill"><img src="https://img.shields.io/npm/v/find-my-skill?style=flat-square&color=cb3837&label=npm" alt="npm" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4f6ef7?style=flat-square" alt="MIT License" /></a>
   <a href="https://glama.ai/mcp/servers/oguzhan-yildirim/find-my-skill"><img src="https://glama.ai/mcp/servers/oguzhan-yildirim/find-my-skill/badges/score.svg" alt="Find My Skill on Glama" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-oguzhan-yildirim-find-my-skill-bda96801"><img src="https://mcp-index.tensorblock.co/v1/servers/github-oguzhan-yildirim-find-my-skill-bda96801/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
   <img src="https://img.shields.io/badge/MCP_App-SEP--1865-818cf8?style=flat-square" alt="MCP App" />
   <img src="https://img.shields.io/badge/Node-%3E%3D20-34d399?style=flat-square" alt="Node 20+" />
 </p>
-
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-oguzhan-yildirim-find-my-skill-bda96801/badge.svg)](https://www.tensorblock.co/mcp/servers/github-oguzhan-yildirim-find-my-skill-bda96801)
 
 <p align="center">
   <img src="assets/preview.svg" alt="Find My Skill Read-First Security Audit and GitHub Discovery Preview" width="880" />
